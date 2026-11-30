@@ -34,6 +34,12 @@
   font-size: 27px;
 }
 
+.home-header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
 .header-tagline {
   color: #898393;
   font-size: 13px;
@@ -248,4 +254,119 @@
   .customer-card {
     grid-column: auto;
   }
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+:root[data-theme="dark"] .home-container {
+  background:
+    radial-gradient(ellipse at 10% 10%, #302744 0%, transparent 38%),
+    radial-gradient(ellipse at 90% 45%, #3b2c2d 0%, transparent 35%),
+    #17141d;
+  color: #f4effa;
+}
+
+:root[data-theme="dark"] .brand {
+  color: #f4effa;
+}
+
+:root[data-theme="dark"] .brand-icon {
+  color: #a986e8;
+}
+
+:root[data-theme="dark"] .header-tagline {
+  color: #aaa1b5;
+}
+
+:root[data-theme="dark"] .welcome-label {
+  color: #a986e8;
+}
+
+:root[data-theme="dark"] .welcome-section h1 {
+  color: #f7f2fb;
+}
+
+:root[data-theme="dark"] .welcome-section h1 span {
+  color: #b493ec;
+}
+
+:root[data-theme="dark"] .welcome-section p {
+  color: #b4acbd;
+}
+
+:root[data-theme="dark"] .portal-heading h2 {
+  color: #f4effa;
+}
+
+:root[data-theme="dark"] .portal-heading p {
+  color: #aaa1b5;
+}
+
+/* Customer card */
+:root[data-theme="dark"] .customer-card {
+  background: linear-gradient(145deg, #302644, #382a46);
+  border-color: #4b3a60;
+}
+
+:root[data-theme="dark"] .customer-card .portal-icon {
+  background: #46345f;
+  color: #b99aed;
+}
+
+/* Admin card */
+:root[data-theme="dark"] .admin-card {
+  background: linear-gradient(145deg, #203b36, #29453e);
+  border-color: #3b5b52;
+}
+
+:root[data-theme="dark"] .admin-card .portal-icon {
+  background: #31554a;
+  color: #8ac9b4;
+}
+
+/* Staff card */
+:root[data-theme="dark"] .staff-card {
+  background: linear-gradient(145deg, #463326, #4b3828);
+  border-color: #654a35;
+}
+
+:root[data-theme="dark"] .staff-card .portal-icon {
+  background: #62472f;
+  color: #e5ae72;
+}
+
+/* Card text */
+:root[data-theme="dark"] .portal-label {
+  color: #b9afc4;
+}
+
+:root[data-theme="dark"] .portal-card h3 {
+  color: #f7f2fb;
+}
+
+:root[data-theme="dark"] .portal-card p {
+  color: #c0b7c7;
+}
+
+:root[data-theme="dark"] .customer-card .portal-action {
+  color: #b493ec;
+}
+
+:root[data-theme="dark"] .admin-card .portal-action {
+  color: #8ac9b4;
+}
+
+:root[data-theme="dark"] .staff-card .portal-action {
+  color: #e5ae72;
+}
+
+:root[data-theme="dark"] .portal-card:hover {
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme="dark"] .home-footer {
+  border-top-color: rgba(190, 175, 210, 0.12);
+  color: #968c9f;
 }

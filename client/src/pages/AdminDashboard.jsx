@@ -92,9 +92,19 @@ const formatActivityDate = (date) =>
           <Link to="/admin/redemptions">↗ Redemptions</Link>
         </nav>
 
-        <div className="admin-sidebar-footer">
-          <Link to="/">← Back to Home</Link>
-        </div>
+       <div className="admin-sidebar-footer">
+  <button
+    type="button"
+    className="admin-logout-button"
+    onClick={() => {
+      localStorage.removeItem("adminToken");
+      localStorage.removeItem("adminData");
+      window.location.href = "/login/admin";
+    }}
+  >
+    Logout →
+  </button>
+</div>
       </aside>
 
       <main className="admin-main">

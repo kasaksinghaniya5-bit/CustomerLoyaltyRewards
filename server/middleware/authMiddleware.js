@@ -1,6 +1,8 @@
-const jwt = require("jsonwebtoken");
 
-const protect = (req, res, next) => {
+const jwt = require("jsonwebtoken");
+const Customer = require("../models/Customer");
+
+const protect = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
 
@@ -14,7 +16,29 @@ const protect = (req, res, next) => {
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    req.user = decoded;
+    // Check whether the account still exists
+    const account = await Customer.findById(decoded.id).select(
+      "_id role status"
+    );
+
+    if (!account) {
+      return res.status(401).json({
+        message: "Account not found. Please log in again.",
+      });
+    }
+
+    // Check current account status
+    if (account.status !== "active") {
+      return res.status(403).json({
+        message: "Your account is suspended. Access denied.",
+      });
+    }
+
+    // Use the latest role and account ID from the database
+    req.user = {
+      id: account._id,
+      role: account.role,
+    };
 
     next();
   } catch (error) {

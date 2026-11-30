@@ -105,7 +105,7 @@ await ActivityLog.create({
 // Customer Login
 router.post("/login", async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password, role } = req.body;
 
     if (!email || !password) {
       return res.status(400).json({
@@ -144,6 +144,15 @@ router.post("/login", async (req, res) => {
         message: "Your account is currently suspended.",
       });
     }
+
+    // Verify selected portal matches the actual account role
+if (customer.role !== role) {
+  const accountRole = customer.role.charAt(0).toUpperCase() + customer.role.slice(1);
+
+  return res.status(403).json({
+    message: `Access denied. This account is not registered for the ${accountRole} portal.`,
+  });
+}
 
     // Generate JWT token
     const token = jwt.sign(

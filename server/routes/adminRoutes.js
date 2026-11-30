@@ -228,11 +228,11 @@ const generateProductCode = () => {
 // Generate multiple product codes
 router.post("/product-codes/generate", protect, async (req, res) => {
   try {
-    if (req.user.role !== "admin") {
-      return res.status(403).json({
-        message: "Access denied. Admin access only.",
-      });
-    }
+    if (req.user.role !== "admin" && req.user.role !== "staff") {
+  return res.status(403).json({
+    message: "Access denied. Admin or staff access only.",
+  });
+}
 
     const { productName, points, quantity } = req.body;
 
@@ -553,16 +553,17 @@ router.patch("/rewards/:rewardId/status", protect, async (req, res) => {
 // Get all redemption requests
 router.get("/redemptions", protect, async (req, res) => {
   try {
-    if (req.user.role !== "admin") {
-      return res.status(403).json({
-        message: "Access denied. Admin access only.",
-      });
-    }
+    if (req.user.role !== "admin" && req.user.role !== "staff") {
+  return res.status(403).json({
+    message: "Access denied. Admin or staff access only.",
+  });
+}
 
     const redemptions = await Redemption.find()
-      .populate("customer", "fullName email username")
-      .populate("reward", "name category imageUrl")
-      .sort({ createdAt: -1 });
+    .populate("customer", "fullName email username")
+    .populate("reward", "name category imageUrl")
+    .populate("collectedBy", "fullName username role")
+    .sort({ createdAt: -1 });
 
     res.status(200).json({
       redemptions,

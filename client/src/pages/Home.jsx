@@ -1,21 +1,25 @@
 import { Link } from "react-router-dom";
+import ThemeToggle from "../components/ThemeToggle";
 import "../styles/Home.css";
 
 function Home() {
   return (
     <div className="home-container">
 
-      <header className="home-header">
-        <div className="brand">
-          <span className="brand-icon">✦</span>
-          <span>Loyalty Rewards</span>
-        </div>
+     <header className="home-header">
+  <div className="brand">
+    <span className="brand-icon">✦</span>
+    <span>Loyalty Rewards</span>
+  </div>
 
-        <span className="header-tagline">
-          A little more joy with every purchase
-        </span>
-      </header>
+  <div className="home-header-right">
+    <span className="header-tagline">
+      A little more joy with every purchase
+    </span>
 
+    <ThemeToggle />
+  </div>
+</header>
       <main className="home-main">
 
         <section className="welcome-section">

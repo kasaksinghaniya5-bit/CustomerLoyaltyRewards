@@ -15,10 +15,12 @@ api.interceptors.request.use((config) => {
   let token;
 
   if (url.startsWith("/admin")) {
-    token = localStorage.getItem("adminToken");
-  } else if (url.startsWith("/customer")) {
-    token = localStorage.getItem("customerToken");
-  }
+  token =
+    localStorage.getItem("staffToken") ||
+    localStorage.getItem("adminToken");
+} else if (url.startsWith("/customer")) {
+  token = localStorage.getItem("customerToken");
+}
 
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;

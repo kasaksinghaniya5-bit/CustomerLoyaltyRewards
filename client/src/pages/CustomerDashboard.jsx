@@ -92,9 +92,21 @@ try {
 
 
         <div className="sidebar-bottom">
-          <p>Making every purchase rewarding.</p>
-        </div>
-      </aside>
+  <p>Making every purchase rewarding.</p>
+
+  <button
+    type="button"
+    className="customer-logout-button"
+    onClick={() => {
+      localStorage.removeItem("customerToken");
+      localStorage.removeItem("customerData");
+      navigate("/login/customer");
+    }}
+  >
+    Logout →
+  </button>
+</div>
+     </aside>
 
       <main className="dashboard-main">
         {profileError && (

@@ -83,6 +83,31 @@
   line-height: 1.7;
 }
 
+.customer-logout-button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 9px;
+  background: #8058c7;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.customer-logout-button:hover {
+  background: #6841ad;
+  transform: translateY(-2px);
+}
+
+.customer-logout-button:focus-visible {
+  outline: 2px solid #8058c7;
+  outline-offset: 3px;
+}
+
 /* Main Content */
 
 .dashboard-main {
@@ -525,6 +550,14 @@
   color: #c084fc;
 }
 
+:root[data-theme="dark"] .customer-logout-button {
+  background: #8058c7;
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .customer-logout-button:hover {
+  background: #986fd8;
+}
 
 .leaderboard-icon {
   width: 50px;

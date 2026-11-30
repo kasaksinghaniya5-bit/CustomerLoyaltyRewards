@@ -212,3 +212,94 @@
   border: 1px solid var(--accent);
   transition: background-color 5000s ease-in-out 0s;
 }
+
+
+/* ==============================
+   Login Pages - Dark Mode
+============================== */
+
+/* Page Backgrounds */
+
+html[data-theme="dark"] .customer-theme {
+  background: linear-gradient(135deg, #211c30, #30232f);
+}
+
+html[data-theme="dark"] .admin-theme {
+  background: linear-gradient(135deg, #192c29, #302c22);
+}
+
+html[data-theme="dark"] .staff-theme {
+  background: linear-gradient(135deg, #30251d, #302b20);
+}
+
+/* Login Card */
+
+html[data-theme="dark"] .login-card {
+  background: rgba(30, 34, 43, 0.96);
+  border-color: #3b414d;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Text */
+
+html[data-theme="dark"] .back-home {
+  color: #a6a1b2;
+}
+
+html[data-theme="dark"] .login-brand {
+  color: #f0edf5;
+}
+
+html[data-theme="dark"] .login-card h1 {
+  color: #f0edf5;
+}
+
+html[data-theme="dark"] .login-subtitle {
+  color: #aaa6b5;
+}
+
+html[data-theme="dark"] .login-form label {
+  color: #d0cbd8;
+}
+
+html[data-theme="dark"] .signup-prompt {
+  color: #aaa6b5;
+}
+
+html[data-theme="dark"] .login-footer {
+  border-color: #3b414d;
+  color: #9693a1;
+}
+
+/* Input Fields */
+
+html[data-theme="dark"] .login-form input {
+  background: #252b35;
+  border-color: #48515e;
+  color: #f0edf5;
+}
+
+html[data-theme="dark"] .login-form input::placeholder {
+  color: #aaa6b5;
+}
+
+html[data-theme="dark"] .login-form input:focus {
+  border-color: var(--accent);
+}
+
+/* Autofill */
+
+html[data-theme="dark"] .login-form input:-webkit-autofill,
+html[data-theme="dark"] .login-form input:-webkit-autofill:hover,
+html[data-theme="dark"] .login-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f0edf5;
+  -webkit-box-shadow: 0 0 0 1000px #252b35 inset;
+}
+
+/* Error Message */
+
+html[data-theme="dark"] .login-error {
+  background: #422829;
+  border-color: #754044;
+  color: #ffb4b4;
+}

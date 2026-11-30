@@ -1,5 +1,5 @@
 
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider } from "./context/ThemeContext";
 import ThemeToggle from "./components/ThemeToggle";
 
@@ -18,6 +18,17 @@ import AdminCustomers from "./pages/AdminCustomers";
 import AdminProductCodes from "./pages/AdminProductCodes";
 import AdminRewards from "./pages/AdminRewards";
 import AdminRedemptions from "./pages/AdminRedemptions";
+import StaffDashboard from "./pages/StaffDashboard";
+
+function ProtectedRoute({ role, children }) {
+  const token = localStorage.getItem(`${role}Token`);
+
+  if (!token) {
+    return <Navigate to={`/login/${role}`} replace />;
+  }
+
+  return children;
+}
 
 function App() {
   return (
@@ -29,20 +40,66 @@ function App() {
         <Route path="/login/:role" element={<PortalLogin />} />
         <Route path="/register" element={<Register />} />
 
-        <Route path="/customer/dashboard" element={<CustomerDashboard />} />
-        <Route path="/customer/claim-code" element={<ClaimCode />} />
-        <Route path="/customer/transactions" element={<Transactions />} />
-        <Route path="/customer/rewards" element={<Rewards />} />
-        <Route path="/customer/redemptions" element={<Redemptions />} />
-        <Route path="/customer/notifications" element={<Notifications />} />
-        <Route path="/customer/leaderboard" element={<Leaderboard />} />
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
-        <Route path="/admin/customers" element={<AdminCustomers />} />
-        <Route path="/admin/product-codes" element={<AdminProductCodes />} />
-        <Route path="/admin/rewards" element={<AdminRewards />} />
+        <Route path="/customer/dashboard" element={<ProtectedRoute role="customer"><CustomerDashboard /></ProtectedRoute>} />
+<Route path="/customer/claim-code" element={<ProtectedRoute role="customer"><ClaimCode /></ProtectedRoute>} />
+<Route path="/customer/transactions" element={<ProtectedRoute role="customer"><Transactions /></ProtectedRoute>} />
+<Route path="/customer/rewards" element={<ProtectedRoute role="customer"><Rewards /></ProtectedRoute>} />
+<Route path="/customer/redemptions" element={<ProtectedRoute role="customer"><Redemptions /></ProtectedRoute>} />
+<Route path="/customer/notifications" element={<ProtectedRoute role="customer"><Notifications /></ProtectedRoute>} />
+<Route path="/customer/leaderboard" element={<ProtectedRoute role="customer"><Leaderboard /></ProtectedRoute>} />
+
         <Route
+  path="/admin/dashboard"
+  element={
+    <ProtectedRoute role="admin">
+      <AdminDashboard />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/customers"
+  element={
+    <ProtectedRoute role="admin">
+      <AdminCustomers />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/product-codes"
+  element={
+    <ProtectedRoute role="admin">
+      <AdminProductCodes />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/rewards"
+  element={
+    <ProtectedRoute role="admin">
+      <AdminRewards />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
   path="/admin/redemptions"
-  element={<AdminRedemptions />}
+  element={
+    <ProtectedRoute role="admin">
+      <AdminRedemptions />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/staff/dashboard"
+  element={
+    <ProtectedRoute role="staff">
+      <StaffDashboard />
+    </ProtectedRoute>
+  }
 />
       </Routes>
     </ThemeProvider>

@@ -9,7 +9,8 @@
 
 .admin-sidebar {
   width: 255px;
-  min-height: 100vh;
+  height: 100vh;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   background: #123b3b;
@@ -19,6 +20,7 @@
   left: 0;
   top: 0;
   bottom: 0;
+  overflow-y: auto;
 }
 
 .admin-brand {
@@ -89,6 +91,13 @@
   padding: 20px 10px 5px;
 }
 
+.admin-sidebar-footer {
+  margin-top: auto;
+  padding: 20px 10px 5px;
+  flex-shrink: 0;
+  background: #123b3b;
+}
+
 .admin-sidebar-footer a {
   color: #9fbaba;
   text-decoration: none;
@@ -97,6 +106,29 @@
 
 .admin-sidebar-footer a:hover {
   color: #ffffff;
+}
+
+.admin-logout-button {
+  background: #e7ad3f;
+  color: #173c3c;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-logout-button:hover {
+  background: #f2c45f;
+  transform: translateY(-1px);
+}
+
+.admin-logout-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
 }
 
 /* Main */
@@ -417,6 +449,10 @@
   color: #8da4a4;
 }
 
+:root[data-theme="dark"] .admin-sidebar-footer {
+  background: #0c2929;
+}
+
 /* Responsive */
 
 @media (max-width: 1050px) {
@@ -509,4 +545,23 @@
 
 [data-theme="dark"] .admin-activity-icon {
   background: rgba(84, 211, 197, 0.12);
+}
+
+/* Recent Activity visibility fix */
+
+.admin-activity-details p {
+  color: #263333;
+}
+
+.admin-activity-details span {
+  color: #708080;
+}
+
+/* Dark mode */
+[data-theme="dark"] .admin-activity-details p {
+  color: #efffff;
+}
+
+[data-theme="dark"] .admin-activity-details span {
+  color: #91a9a9;
 }

@@ -52,10 +52,11 @@ const redemptionSchema = new mongoose.Schema(
     },
 
     collectedBy: {
-      type: mongoose.Schema.Types.ObjectId,
-      default: null,
-    },
-  },
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "Customer",
+  default: null,
+},
+  },      
   {
     timestamps: true,
   }

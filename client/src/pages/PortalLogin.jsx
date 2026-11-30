@@ -46,9 +46,29 @@ function PortalLogin() {
       setLoading(true);
 
       const response = await api.post("/auth/login", {
-        email,
-        password,
-      });
+  email,
+  password,
+  role,
+});
+      if (response.data.customer.role !== role) {
+  const accountRole = response.data.customer.role;
+  const formattedRole =
+    accountRole.charAt(0).toUpperCase() + accountRole.slice(1);
+
+  setLoginError(
+    `Access denied. This account is registered for the ${formattedRole} portal only.`
+  );
+  return;
+}
+
+      localStorage.removeItem("customerToken");
+localStorage.removeItem("customerData");
+
+localStorage.removeItem("adminToken");
+localStorage.removeItem("adminData");
+
+localStorage.removeItem("staffToken");
+localStorage.removeItem("staffData");
 
      if (role === "customer") {
   localStorage.setItem("customerToken", response.data.token);
@@ -66,8 +86,15 @@ function PortalLogin() {
   );
 
   navigate("/admin/dashboard");
-}
+} else if (role === "staff") {
+  localStorage.setItem("staffToken", response.data.token);
+  localStorage.setItem(
+    "staffData",
+    JSON.stringify(response.data.customer)
+  );
 
+  navigate("/staff/dashboard");
+}
     } catch (error) {
       setLoginError(
         error.response?.data?.message ||
